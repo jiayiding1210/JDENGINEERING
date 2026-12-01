@@ -1097,3 +1097,7 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica N
   #conferences .conference-heading-title{grid-column:1;text-align:left}
   #conferences .conference-heading-title h2{max-width:720px;margin-left:0}
 }
+
+/* v114 — compact event-name spacing for multi-line conference titles */
+.conference-feature-copy .conference-event-name{margin:0 0 12px;color:var(--ink);font-weight:700;line-height:1.4;min-height:0}
+@media(max-width:620px){.conference-feature-copy .conference-event-name{margin-bottom:10px}}
