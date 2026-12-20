@@ -655,7 +655,8 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica N
 .about-project-subsection{margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
 .rehab-subheading h3{font-size:1.35rem;margin:6px 0 0}
 .rehab-project-grid-compact .about-project-card img{height:260px}
-.rehab-project-grid-compact .about-project-card figcaption span{min-height:5.8em}
+.rehab-project-grid-compact{align-items:start}
+.rehab-project-grid-compact .about-project-card figcaption span{min-height:0}
 @media (max-width: 960px){
   .rehab-project-card{grid-template-columns:1fr;gap:18px;padding:16px}
   .rehab-project-slider .conference-slide img{min-height:260px;max-height:none}
@@ -1104,7 +1105,12 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica N
 
 /* About project cards: full-card links */
 .about-project-card-link{display:block;color:inherit;text-decoration:none;border-radius:18px;outline:none}
-.about-project-card-link .about-project-card{height:100%;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.about-project-card-link .about-project-card{height:auto;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .about-project-card-link:hover .about-project-card{transform:translateY(-2px);box-shadow:0 14px 34px rgba(16,32,45,.09);border-color:rgba(19,77,122,.22)}
 .about-project-card-link:focus-visible{box-shadow:0 0 0 3px rgba(45,106,154,.22)}
 .about-project-card-link:focus-visible .about-project-card{border-color:var(--accent)}
+
+/* About project cards: keep linked cards compact and naturally sized */
+.about-project-grid{align-items:start}
+.about-project-card-link{align-self:start}
+.rehab-project-grid-compact .about-project-card{height:auto}
