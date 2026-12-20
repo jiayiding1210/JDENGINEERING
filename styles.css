@@ -1101,3 +1101,10 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica N
 /* v114 — compact event-name spacing for multi-line conference titles */
 .conference-feature-copy .conference-event-name{margin:0 0 12px;color:var(--ink);font-weight:700;line-height:1.4;min-height:0}
 @media(max-width:620px){.conference-feature-copy .conference-event-name{margin-bottom:10px}}
+
+/* About project cards: full-card links */
+.about-project-card-link{display:block;color:inherit;text-decoration:none;border-radius:18px;outline:none}
+.about-project-card-link .about-project-card{height:100%;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.about-project-card-link:hover .about-project-card{transform:translateY(-2px);box-shadow:0 14px 34px rgba(16,32,45,.09);border-color:rgba(19,77,122,.22)}
+.about-project-card-link:focus-visible{box-shadow:0 0 0 3px rgba(45,106,154,.22)}
+.about-project-card-link:focus-visible .about-project-card{border-color:var(--accent)}
