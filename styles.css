@@ -1118,3 +1118,10 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica N
 /* v119 — clickable Bridge & Structural Design project cards */
 .about-project-card-link.about-project-wide-link{grid-column:1/-1}
 @media(max-width:620px){.about-project-card-link.about-project-wide-link{grid-column:auto}}
+
+/* v121 — full-card publication links */
+.publication-detail-card-link{color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.publication-detail-card-link:hover{transform:translateY(-2px);border-color:#aebfcb;box-shadow:0 12px 30px rgba(16,32,45,.07)}
+.publication-detail-card-link:focus-visible{outline:3px solid rgba(36,102,140,.22);outline-offset:3px}
+.publication-detail-card-link h2{color:var(--ink);transition:color .18s ease}
+.publication-detail-card-link:hover h2{color:var(--accent-deep)}
