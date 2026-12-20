@@ -1114,3 +1114,7 @@ h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica N
 .about-project-grid{align-items:start}
 .about-project-card-link{align-self:start}
 .rehab-project-grid-compact .about-project-card{height:auto}
+
+/* v119 — clickable Bridge & Structural Design project cards */
+.about-project-card-link.about-project-wide-link{grid-column:1/-1}
+@media(max-width:620px){.about-project-card-link.about-project-wide-link{grid-column:auto}}
