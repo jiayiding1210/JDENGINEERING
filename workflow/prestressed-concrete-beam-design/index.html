@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Prestressed Concrete Beam Design Tool | Jiayi Ding</title>
-<meta name="description" content="Planned interactive prestressed concrete bridge beam design tool by Jiayi Ding, structured around transparent inputs, engineering checks, and reviewable design outputs."/>
+<meta name="description" content="Interactive prestressed concrete bridge beam design tool by Jiayi Ding, structured around transparent inputs, engineering checks, and reviewable design outputs."/>
 <link rel="canonical" href="https://engineering.jiayiding.com/workflow/prestressed-concrete-beam-design/"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="/styles.css"/>
@@ -17,49 +17,408 @@
     <button aria-label="Toggle menu" class="menu-btn" id="menuBtn">☰</button>
   </div>
 </header>
-<main>
-<section class="subpage-hero tool-detail-hero">
-  <div class="container">
-    <a class="back-link" href="/workflow/">← Back to Digital Design Tools &amp; Workflows</a>
-    <p class="subpage-kicker">SIMPLIFIED DESIGN TOOL</p>
-    <h1>Prestressed Concrete Beam Design</h1>
-    <p class="subpage-lead">A planned interactive design application for prestressed concrete bridge beams, intended to organize common design inputs and checks into a streamlined, transparent, and reviewable workflow.</p>
-  </div>
-</section>
-
-<section class="section section-tone-a">
-  <div class="container">
-    <div class="tool-app-shell">
-      <div class="tool-app-placeholder">
-        <span class="tool-app-badge">APPLICATION AREA</span>
-        <h2>Interactive design application will be added here.</h2>
-        <p>This page is prepared to host the future design tool while keeping supporting engineering context separate and easy to review.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-tone-b">
-  <div class="container">
-    <div class="workflow-section-heading">
-      <div><p class="eyebrow">PLANNED STRUCTURE</p><h2>A clear path from inputs to design review.</h2></div>
-      <div class="prose workflow-heading-copy"><p>The tool is intended to simplify recurring prestressed concrete beam design tasks without turning the underlying engineering into a black box.</p></div>
-    </div>
-    <div class="tool-scope-grid">
-      <article><span>01</span><h3>Design Inputs</h3><p>Geometry, materials, prestressing information, loading, and project-specific assumptions.</p></article>
-      <article><span>02</span><h3>Engineering Checks</h3><p>Organized structural checks and design criteria presented in a traceable sequence.</p></article>
-      <article><span>03</span><h3>Reviewable Outputs</h3><p>Concise design summaries and results that support engineering review and documentation.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="section section-tone-c">
-  <div class="container split gap-large">
-    <div><p class="eyebrow">DEVELOPMENT PRINCIPLE</p><h2>Simplify the process while preserving the engineering.</h2></div>
-    <div class="prose"><p>The future application will be developed as a focused engineering tool rather than a replacement for professional judgment. Its purpose is to reduce repetitive work, organize design checks, and make assumptions and results easier to review.</p></div>
-  </div>
-</section>
-</main>
+<style>
+body{margin:0;background:#f4f7fa;color:#142e44;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#pc{max-width:1210px;margin:auto;padding:30px 24px 56px;font-variant-numeric:tabular-nums}
+#pc *{box-sizing:border-box}
+#pc h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin:8px 0;line-height:1.2}
+#pc h2{font-size:18px;letter-spacing:-.02em;margin:0}
+#pc p,#pc small{font-size:13px;color:#53687a;margin:6px 0}
+#pc a,#pc summary{color:#175d82;text-decoration:none;font-weight:600;cursor:pointer}
+#pc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#pc .layout{display:grid;grid-template-columns:324px minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
+#pc article,#pc aside{background:white;border:1px solid #dbe4ec;border-radius:16px;padding:20px;min-width:0;margin-bottom:16px;box-shadow:0 3px 9px #12355004}
+#pc button,#pc select,#pc label span{background:white;border:1px solid #cbd8e2;color:#173f59;border-radius:8px;font:600 14px inherit;padding:8px 11px;cursor:pointer}
+#pc button:hover,#pc button[aria-pressed=true],#pc .primary{background:#154f75;color:white}
+#pc button,#pc select{font:600 13px Arial}
+#pc details{border-top:1px solid #e2eaf0;margin-top:16px;padding-top:14px}
+#pc .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+#pc label{font-size:13px;color:#435c71}
+#pc label span{display:flex;align-items:center;margin-top:4px;padding:0 8px;background:#f9fbfd}
+#pc input{width:100%;min-width:0;font:500 15px Arial;color:#14354e;padding:9px 0;background:transparent;border:none;accent-color:#1268a0}
+#pc label span:focus-within{outline:2px solid #167eb8}
+#pc .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-radius:14px;padding:18px 22px;background:#113650;color:white}
+#pc .metrics small{display:block;color:#bed7e7;margin:0}
+#pc .metrics strong{font-size:25px;font-weight:550;letter-spacing:-.03em}
+#pc .note,#err{padding:10px 15px;background:#fff1dc;color:#8b4609;border-radius:9px;font-size:14px;margin:12px 0}
+#pc .good{color:#07665f;background:#e0f6f0}
+#pc svg{width:100%;display:block;overflow:visible}
+#shape{background:radial-gradient(#dce6ed .8px,transparent .8px) 0 0/12px 12px;border-radius:10px;margin:16px 0 6px}
+#pc .chart{position:relative;cursor:crosshair}
+#pc .scroll{overflow:auto;max-height:370px}
+#pc table{width:100%;font-size:13px;text-align:right;border-collapse:collapse;white-space:nowrap}
+#pc td,#pc th{padding:9px 7px;border-bottom:1px solid #e6edf3}
+#pc th{color:#53687a;font-weight:500;background:white;position:sticky;top:0}
+#pc td:first-child,#pc th:first-child{text-align:left}
+#pc .fail{color:#aa400d;font-weight:bold}
+#pc .pass{color:#06746e}
+#pc .station{padding:12px;background:#eef5fa;border-radius:10px;margin:12px 0}
+#pc .station input{padding:0;margin:8px 0}
+#pc .read{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px}
+#pc .read b{font-weight:600}
+@media(max-width:900px){#pc .layout{grid-template-columns:272px minmax(0,1fr);gap:10px}#pc .metrics{grid-template-columns:1fr 1fr}#pc aside,#pc article{padding:13px}}
+@media(max-width:735px){#pc{padding:18px 12px}#pc .layout{display:block}#pc input{font-size:16px}#pc .metrics strong{font-size:22px}}
+@media print{.site-header,.footer,#pc button,#pc a,#pc input[type=range]{display:none}#pc .layout{display:block}#pc .metrics,#pc .metrics small{color:black}#pc article,#pc aside{break-inside:avoid}#pc .pair{grid-template-columns:repeat(4,1fr)}#pc .scroll{max-height:none}}
+</style>
+<style>
+body{margin:0;background:#f4f7fa;color:#142e44;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#pc{max-width:1210px;margin:auto;padding:30px 24px 56px;font-variant-numeric:tabular-nums}
+#pc *{box-sizing:border-box}
+#pc h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin:8px 0;line-height:1.2}
+#pc h2{font-size:18px;letter-spacing:-.02em;margin:0}
+#pc p,#pc small{font-size:13px;color:#53687a;margin:6px 0}
+#pc a,#pc summary{color:#175d82;text-decoration:none;font-weight:600;cursor:pointer}
+#pc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#pc .layout{display:grid;grid-template-columns:324px minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
+#pc article,#pc aside{background:white;border:1px solid #dbe4ec;border-radius:16px;padding:20px;min-width:0;margin-bottom:16px;box-shadow:0 3px 9px #12355004}
+#pc button,#pc select,#pc label span{background:white;border:1px solid #cbd8e2;color:#173f59;border-radius:8px;font:600 14px inherit;padding:8px 11px;cursor:pointer}
+#pc button:hover,#pc button[aria-pressed=true],#pc .primary{background:#154f75;color:white}
+#pc button,#pc select{font:600 13px Arial}
+#pc details{border-top:1px solid #e2eaf0;margin-top:16px;padding-top:14px}
+#pc .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+#pc label{font-size:13px;color:#435c71}
+#pc label span{display:flex;align-items:center;margin-top:4px;padding:0 8px;background:#f9fbfd}
+#pc input{width:100%;min-width:0;font:500 15px Arial;color:#14354e;padding:9px 0;background:transparent;border:none;accent-color:#1268a0}
+#pc label span:focus-within{outline:2px solid #167eb8}
+#pc .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-radius:14px;padding:18px 22px;background:#113650;color:white}
+#pc .metrics small{display:block;color:#bed7e7;margin:0}
+#pc .metrics strong{font-size:25px;font-weight:550;letter-spacing:-.03em}
+#pc .note,#err{padding:10px 15px;background:#fff1dc;color:#8b4609;border-radius:9px;font-size:14px;margin:12px 0}
+#pc .good{color:#07665f;background:#e0f6f0}
+#pc svg{width:100%;display:block;overflow:visible}
+#shape{background:radial-gradient(#dce6ed .8px,transparent .8px) 0 0/12px 12px;border-radius:10px;margin:16px 0 6px}
+#pc .chart{position:relative;cursor:crosshair}
+#pc .scroll{overflow:auto;max-height:370px}
+#pc table{width:100%;font-size:13px;text-align:right;border-collapse:collapse;white-space:nowrap}
+#pc td,#pc th{padding:9px 7px;border-bottom:1px solid #e6edf3}
+#pc th{color:#53687a;font-weight:500;background:white;position:sticky;top:0}
+#pc td:first-child,#pc th:first-child{text-align:left}
+#pc .fail{color:#aa400d;font-weight:bold}
+#pc .pass{color:#06746e}
+#pc .station{padding:12px;background:#eef5fa;border-radius:10px;margin:12px 0}
+#pc .station input{padding:0;margin:8px 0}
+#pc .read{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px}
+#pc .read b{font-weight:600}
+@media(max-width:900px){#pc .layout{grid-template-columns:272px minmax(0,1fr);gap:10px}#pc .metrics{grid-template-columns:1fr 1fr}#pc aside,#pc article{padding:13px}}
+@media(max-width:735px){#pc{padding:18px 12px}#pc .layout{display:block}#pc input{font-size:16px}#pc .metrics strong{font-size:22px}}
+@media print{.site-header,.footer,#pc button,#pc a,#pc input[type=range]{display:none}#pc .layout{display:block}#pc .metrics,#pc .metrics small{color:black}#pc article,#pc aside{break-inside:avoid}#pc .pair{grid-template-columns:repeat(4,1fr)}#pc .scroll{max-height:none}}
+</style>
+<style>
+body{margin:0;background:#f4f7fa;color:#142e44;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#pc{max-width:1210px;margin:auto;padding:30px 24px 56px;font-variant-numeric:tabular-nums}
+#pc *{box-sizing:border-box}
+#pc h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin:8px 0;line-height:1.2}
+#pc h2{font-size:18px;letter-spacing:-.02em;margin:0}
+#pc p,#pc small{font-size:13px;color:#53687a;margin:6px 0}
+#pc a,#pc summary{color:#175d82;text-decoration:none;font-weight:600;cursor:pointer}
+#pc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#pc .layout{display:grid;grid-template-columns:324px minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
+#pc article,#pc aside{background:white;border:1px solid #dbe4ec;border-radius:16px;padding:20px;min-width:0;margin-bottom:16px;box-shadow:0 3px 9px #12355004}
+#pc button,#pc select,#pc label span{background:white;border:1px solid #cbd8e2;color:#173f59;border-radius:8px;font:600 14px inherit;padding:8px 11px;cursor:pointer}
+#pc button:hover,#pc button[aria-pressed=true],#pc .primary{background:#154f75;color:white}
+#pc button,#pc select{font:600 13px Arial}
+#pc details{border-top:1px solid #e2eaf0;margin-top:16px;padding-top:14px}
+#pc .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+#pc label{font-size:13px;color:#435c71}
+#pc label span{display:flex;align-items:center;margin-top:4px;padding:0 8px;background:#f9fbfd}
+#pc input{width:100%;min-width:0;font:500 15px Arial;color:#14354e;padding:9px 0;background:transparent;border:none;accent-color:#1268a0}
+#pc label span:focus-within{outline:2px solid #167eb8}
+#pc .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-radius:14px;padding:18px 22px;background:#113650;color:white}
+#pc .metrics small{display:block;color:#bed7e7;margin:0}
+#pc .metrics strong{font-size:25px;font-weight:550;letter-spacing:-.03em}
+#pc .note,#err{padding:10px 15px;background:#fff1dc;color:#8b4609;border-radius:9px;font-size:14px;margin:12px 0}
+#pc .good{color:#07665f;background:#e0f6f0}
+#pc svg{width:100%;display:block;overflow:visible}
+#shape{background:radial-gradient(#dce6ed .8px,transparent .8px) 0 0/12px 12px;border-radius:10px;margin:16px 0 6px}
+#pc .chart{position:relative;cursor:crosshair}
+#pc .scroll{overflow:auto;max-height:370px}
+#pc table{width:100%;font-size:13px;text-align:right;border-collapse:collapse;white-space:nowrap}
+#pc td,#pc th{padding:9px 7px;border-bottom:1px solid #e6edf3}
+#pc th{color:#53687a;font-weight:500;background:white;position:sticky;top:0}
+#pc td:first-child,#pc th:first-child{text-align:left}
+#pc .fail{color:#aa400d;font-weight:bold}
+#pc .pass{color:#06746e}
+#pc .station{padding:12px;background:#eef5fa;border-radius:10px;margin:12px 0}
+#pc .station input{padding:0;margin:8px 0}
+#pc .read{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px}
+#pc .read b{font-weight:600}
+@media(max-width:900px){#pc .layout{grid-template-columns:272px minmax(0,1fr);gap:10px}#pc .metrics{grid-template-columns:1fr 1fr}#pc aside,#pc article{padding:13px}}
+@media(max-width:735px){#pc{padding:18px 12px}#pc .layout{display:block}#pc input{font-size:16px}#pc .metrics strong{font-size:22px}}
+@media print{.site-header,.footer,#pc button,#pc a,#pc input[type=range]{display:none}#pc .layout{display:block}#pc .metrics,#pc .metrics small{color:black}#pc article,#pc aside{break-inside:avoid}#pc .pair{grid-template-columns:repeat(4,1fr)}#pc .scroll{max-height:none}}
+</style>
+<style>
+body{margin:0;background:#f4f7fa;color:#142e44;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#pc{max-width:1210px;margin:auto;padding:30px 24px 56px;font-variant-numeric:tabular-nums}
+#pc *{box-sizing:border-box}
+#pc h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin:8px 0;line-height:1.2}
+#pc h2{font-size:18px;letter-spacing:-.02em;margin:0}
+#pc p,#pc small{font-size:13px;color:#53687a;margin:6px 0}
+#pc a,#pc summary{color:#175d82;text-decoration:none;font-weight:600;cursor:pointer}
+#pc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#pc .layout{display:grid;grid-template-columns:324px minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
+#pc article,#pc aside{background:white;border:1px solid #dbe4ec;border-radius:16px;padding:20px;min-width:0;margin-bottom:16px;box-shadow:0 3px 9px #12355004}
+#pc button,#pc select,#pc label span{background:white;border:1px solid #cbd8e2;color:#173f59;border-radius:8px;font:600 14px inherit;padding:8px 11px;cursor:pointer}
+#pc button:hover,#pc button[aria-pressed=true],#pc .primary{background:#154f75;color:white}
+#pc button,#pc select{font:600 13px Arial}
+#pc details{border-top:1px solid #e2eaf0;margin-top:16px;padding-top:14px}
+#pc .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+#pc label{font-size:13px;color:#435c71}
+#pc label span{display:flex;align-items:center;margin-top:4px;padding:0 8px;background:#f9fbfd}
+#pc input{width:100%;min-width:0;font:500 15px Arial;color:#14354e;padding:9px 0;background:transparent;border:none;accent-color:#1268a0}
+#pc label span:focus-within{outline:2px solid #167eb8}
+#pc .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-radius:14px;padding:18px 22px;background:#113650;color:white}
+#pc .metrics small{display:block;color:#bed7e7;margin:0}
+#pc .metrics strong{font-size:25px;font-weight:550;letter-spacing:-.03em}
+#pc .note,#err{padding:10px 15px;background:#fff1dc;color:#8b4609;border-radius:9px;font-size:14px;margin:12px 0}
+#pc .good{color:#07665f;background:#e0f6f0}
+#pc svg{width:100%;display:block;overflow:visible}
+#shape{background:radial-gradient(#dce6ed .8px,transparent .8px) 0 0/12px 12px;border-radius:10px;margin:16px 0 6px}
+#pc .chart{position:relative;cursor:crosshair}
+#pc .scroll{overflow:auto;max-height:370px}
+#pc table{width:100%;font-size:13px;text-align:right;border-collapse:collapse;white-space:nowrap}
+#pc td,#pc th{padding:9px 7px;border-bottom:1px solid #e6edf3}
+#pc th{color:#53687a;font-weight:500;background:white;position:sticky;top:0}
+#pc td:first-child,#pc th:first-child{text-align:left}
+#pc .fail{color:#aa400d;font-weight:bold}
+#pc .pass{color:#06746e}
+#pc .station{padding:12px;background:#eef5fa;border-radius:10px;margin:12px 0}
+#pc .station input{padding:0;margin:8px 0}
+#pc .read{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px}
+#pc .read b{font-weight:600}
+@media(max-width:900px){#pc .layout{grid-template-columns:272px minmax(0,1fr);gap:10px}#pc .metrics{grid-template-columns:1fr 1fr}#pc aside,#pc article{padding:13px}}
+@media(max-width:735px){#pc{padding:18px 12px}#pc .layout{display:block}#pc input{font-size:16px}#pc .metrics strong{font-size:22px}}
+@media print{.site-header,.footer,#pc button,#pc a,#pc input[type=range]{display:none}#pc .layout{display:block}#pc .metrics,#pc .metrics small{color:black}#pc article,#pc aside{break-inside:avoid}#pc .pair{grid-template-columns:repeat(4,1fr)}#pc .scroll{max-height:none}}
+</style>
+<style>
+body{margin:0;background:#f4f7fa;color:#142e44;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#pc{max-width:1210px;margin:auto;padding:30px 24px 56px;font-variant-numeric:tabular-nums}
+#pc *{box-sizing:border-box}
+#pc h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin:8px 0;line-height:1.2}
+#pc h2{font-size:18px;letter-spacing:-.02em;margin:0}
+#pc p,#pc small{font-size:13px;color:#53687a;margin:6px 0}
+#pc a,#pc summary{color:#175d82;text-decoration:none;font-weight:600;cursor:pointer}
+#pc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#pc .layout{display:grid;grid-template-columns:324px minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
+#pc article,#pc aside{background:white;border:1px solid #dbe4ec;border-radius:16px;padding:20px;min-width:0;margin-bottom:16px;box-shadow:0 3px 9px #12355004}
+#pc button,#pc select,#pc label span{background:white;border:1px solid #cbd8e2;color:#173f59;border-radius:8px;padding:8px 11px;cursor:pointer}
+#pc button:hover,#pc button[aria-pressed=true],#pc .primary{background:#154f75;color:white}
+#pc button,#pc select{font:600 13px Arial}
+#pc details{border-top:1px solid #e2eaf0;margin-top:16px;padding-top:14px}
+#pc .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+#pc label{font-size:13px;color:#435c71}
+#pc label span{display:flex;align-items:center;margin-top:4px;padding:0 8px;background:#f9fbfd}
+#pc input{width:100%;min-width:0;font:500 15px Arial;color:#14354e;padding:9px 0;background:transparent;border:none;accent-color:#1268a0}
+#pc label span:focus-within{outline:2px solid #167eb8}
+#pc .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-radius:14px;padding:18px 22px;background:#113650;color:white}
+#pc .metrics small{display:block;color:#bed7e7;margin:0}
+#pc .metrics strong{font-size:25px;font-weight:550;letter-spacing:-.03em}
+#pc .note,#err{padding:10px 15px;background:#fff1dc;color:#8b4609;border-radius:9px;font-size:14px;margin:12px 0}
+#pc .good{color:#07665f;background:#e0f6f0}
+#pc svg{width:100%;display:block;overflow:visible}
+#shape{background:radial-gradient(#dce6ed .8px,transparent .8px) 0 0/12px 12px;border-radius:10px;margin:16px 0 6px}
+#pc .chart{position:relative;cursor:crosshair}
+#pc .scroll{overflow:auto;max-height:370px}
+#pc table{width:100%;font-size:13px;text-align:right;border-collapse:collapse;white-space:nowrap}
+#pc td,#pc th{padding:9px 7px;border-bottom:1px solid #e6edf3}
+#pc th{color:#53687a;font-weight:500;background:white;position:sticky;top:0}
+#pc td:first-child,#pc th:first-child{text-align:left}
+#pc .fail{color:#aa400d;font-weight:bold}
+#pc .pass{color:#06746e}
+#pc .station{padding:12px;background:#eef5fa;border-radius:10px;margin:12px 0}
+#pc .station input{padding:0;margin:8px 0}
+#pc .read{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px}
+#pc .read b{font-weight:600}
+@media(max-width:900px){#pc .layout{grid-template-columns:272px minmax(0,1fr);gap:10px}#pc .metrics{grid-template-columns:1fr 1fr}#pc aside,#pc article{padding:13px}}
+@media(max-width:735px){#pc{padding:18px 12px}#pc .layout{display:block}#pc input{font-size:16px}#pc .metrics strong{font-size:22px}#pc .chart svg text{font-size:18px}#beam svg text{font-size:16px}}
+@media print{.site-header,.footer,#pc button,#pc a,#pc input[type=range]{display:none}#pc .layout{display:block}#pc .metrics,#pc .metrics small{color:black}#pc article,#pc aside{break-inside:avoid}#pc .pair{grid-template-columns:repeat(4,1fr)}#pc .scroll{max-height:none}}
+</style>
+<main id="pc">
+<div class="row"><a href="/workflow/">← Tools &amp; Workflows</a><div><button id="light">8 kip example</button> <button id="reset">Workbook example</button> <button id="print">Print report</button></div></div>
+<h1>Prestressed Concrete Beam Design</h1>
+<p>Simply supported · Pretensioned · US customary units &nbsp; | &nbsp; Preliminary flexural study only. Shear capacity and strand detailing require separate verification.</p>
+<div class="layout">
+<aside><div class="row"><h2>Design inputs</h2><select id="mode" aria-label="Strand selection"><option value="auto">Auto-size</option><option value="manual">Manual trial</option></select></div>
+<div id="shape"></div><p id="props"></p><form id="fields"></form>
+<button class="primary" style="width:100%;margin-top:18px" id="run">Review results ↓</button></aside>
+<div id="out" style="min-width:0;scroll-margin-top:88px"><div id="err" role="alert" hidden></div>
+<div id="valid">
+<div id="metrics" class="metrics"></div><div id="status" aria-live="polite"></div>
+<article><div class="row"><h2>Beam response</h2><div id="cases"><button data-case="0">Dead</button> <button data-case="1">Live</button> <button data-case="2">Service</button> <button data-case="3">Factored</button></div></div>
+<div id="beam"></div>
+<div class="row"><b>Shear force</b><small id="vpeak"></small></div><div id="shear" class="chart"></div>
+<div class="row"><b>Bending moment</b><small id="mpeak"></small></div><div id="moment" class="chart"></div>
+<div class="station"><div class="row"><b id="loc"></b><button id="peak">Peak moment</button></div><input type="range" min="0" max="10000" value="5000" id="x" aria-label="Station along span"><div id="read" class="read"></div></div>
+<div class="row"><small>Move over either plot or slide to inspect a section.</small><button id="csv">↓ Station CSV</button></div></article>
+<article><div class="row"><h2>Governing checks</h2><small>Stress in ksi · Moment in kip·ft</small></div><div id="checks" class="scroll"></div><p>Positive stress denotes tension. Select a station to inspect it. ¹ Minimum moment comparison at full development, or midspan if development is incomplete. Check end regions separately.</p><div id="end"></div>
+<details open><summary>Prestress losses</summary><div id="losses" class="read" style="margin-top:12px"></div></details>
+<details><summary>Compare strand counts</summary><p>Select a count to inspect it in manual mode.</p><div class="scroll" id="trials"></div></details></article>
+<article><h2>Calculation basis &amp; limitations</h2>
+<p>Based on PC Beam Designer.xlsm, sheets 1–8. The solver tests integer counts at a fixed group centroid, without checking row fit, spacing or cover. Auto-size selects the first count satisfying the listed checks. A trial is not a reinforcement schedule.</p>
+<details><summary>Section, loading and stress equations</summary>
+<p>Gross properties use three rectangles and two pairs of triangles. Self-weight includes net concrete and strands. Release uses self-weight only. Service uses D + L. Factored actions use separate dead factors for shear and moment as in the workbook. Set them equal for a consistent load combination. Reactions follow static equilibrium. M(x) = R₁x − wx²/2 − Σ Pᵢ max(0,x − xᵢ). The plots use both shear limits at each point load and exact moments instead of trapezoidal integration across jumps.</p>
+<p>Top and bottom stresses are −P/A ± (Pe − 12M)/S, respectively. Release tension limits are 6√f′ci within one depth of either end and 3√f′ci elsewhere in psi. Compression limits are 0.7 and 0.6 f′ci. Service limits are 7.5√f′c psi and 0.6 f′c. Mcr = [Sb(fr + P/A) + Pe]/12 with stresses in ksi. Checks sample 161 stations plus load, peak and transfer locations.</p></details>
+<details><summary>Losses, development and resistance</summary>
+<p>Ec = 57√f′c ksi for strength in psi. At midspan, fcir = 0.9Pj(1/A + e²/I) − Msw e/I with moments in kip·in. ES = Ep fcir/Eci, CR = 2Ep(fcir − Madd e/I)/Ec, SH = 8.2×10⁻⁶ Ep(1 − 0.06V/S)(100 − RH), RE = max(0, 5 − 0.04[ES + CR + SH]) in ksi. Added dead load is sustained.</p>
+<p>For low-relaxation strand, ρp = Aps/(bt dp) replaces the workbook’s unnormalized area. fps = fpu[1 − 0.28ρp fpu/(β₁ f′c)] in consistent units. β₁ ranges from 0.85 to 0.65, dropping 0.05 per ksi above 4 ksi. Transfer and development lengths in inches use lt = fpe db/3 and ld = lt + (fps − fpe)db with ksi. Strand stress ramps linearly from zero at the nearest end to fpe then fps. Release uses the same transfer length.</p>
+<p>φMn = 0.90 T(dp − a/2)/12 with T in kip and a = T/(0.85 f′c bt). Trials outside the top flange or with a/β₁ &gt; 0.375dp are excluded for nonrectangular or deep blocks, respectively. The workbook’s end comparison is reported separately from sizing.</p></details>
+<p>For education and preliminary comparison only. No code compliance determination. Excludes composite action, moving loads, mild steel, debonding, shear resistance, camber, deflection, fatigue and end-zone design. A qualified engineer must verify inputs, applicable criteria and results before use.</p></article>
+</div></div></div></main>
+<script>
+const el=id=>document.getElementById(id), f=(x,n=2)=>x.toFixed(n), {min,max,sqrt,hypot,abs}=Math
+const groups=[
+['Section geometry',['L','Span',20,'ft'],['h','Depth h',20],['t','Top width',14],['u','Top thickness',2],['w','Web width',2.25],['v','Top taper',1],['b','Base width',8],['r','Bottom taper',4],['s','Base thickness',2],['y','Strand CG¹',4.333333]],
+['Materials & strands',['fc','Final f′c',6000,'psi'],['fi','Release f′ci',4000,'psi'],['wt','Unit weight',150,'pcf'],['rh','Humidity',75,'%'],['pu','Strength fpu',270,'ksi'],['E','Modulus Ep',28500,'ksi'],['j','Jack / fpu',75,'%'],['db','Diameter',.5],['area','Area / strand',.153,'in²'],['mass','Strand weight',.52,'plf'],['limit','Search up to',40,'pcs'],['n','Trial count',3,'pcs']],
+['Loads & factors',['P','Point P₁',10,'kip'],['a','From left',11,'ft'],['Q','Point P₂',10,'kip'],['z','From right',6,'ft'],['D','Added dead',0,'klf'],['q','Live UDL',0,'klf'],['gv','Dead · shear',1,'×'],['g','Dead · moment',1.2,'×'],['k','Live factor',1.6,'×']]]
+el('fields').innerHTML=groups.map(([name,...rows],i)=>`<details ${i?'':'open'}><summary>${name}</summary><div class="pair">${rows.map(([id,label,value,unit])=>`<label>${label}<span><input type="number" required step="any" min="0" id="${id}" value="${value}"><small>${unit||'in'}</small></span></label>`).join('')}</div><p>${['¹ Group centroid above soffit. Use equal widths for a rectangle.','Straight low-relaxation strands. Update area and weight with diameter. Trial count is used in manual mode.','Self-weight is automatic. Point loads are live loads. Set unused loads and their offsets to zero.'][i]}</p></details>`).join('')
+function analyze(p){
+ const {L,h,t,u,w,v,b,r,s,y,wt,rh,fi,fc,E,pu,j,area,mass,db,a,z,P,Q,D,q,g,gv,k,n,limit}=p
+ const c=L-z,H=h-u-v-r-s
+ if(Object.values(p).some(x=>!Number.isFinite(x)||x<0||x>1e6)||min(L,h,t,u,w,b,s,y,wt,fi,fc,E,pu,j,area,mass,db,g,gv,k)<=0||H<0||w>min(t,b))throw Error('Use positive dimensions and properties. Check web width and the sum of flange and taper depths.')
+ if(fi>fc||rh>100||j>80||area>Math.PI*db**2/4)throw Error('Check release strength ≤ final strength, humidity ≤ 100%, jacking ≤ 80% and strand area ≤ circular area.')
+ if(!Number.isInteger(limit)||!Number.isInteger(n)||n<1||limit<1||max(limit,n)>200)throw Error('Use whole strand counts from 1 to 200.')
+ if(a>L||z>L)throw Error('Both load offsets must be within the span. Update Loads & factors.')
+ const parts=[[t*u,h-u/2,u*u/12],[b*s,s/2,s*s/12],[w*(h-u-s),(h+s-u)/2,(h-u-s)**2/12],[(t-w)*v/2,h-u-v/3,v*v/18],[(b-w)*r/2,s+r/3,r*r/18]]
+ const sum=fn=>parts.reduce((m,row)=>m+fn(...row),0), A=sum(x=>x),Y=sum((x,d)=>x*d)/A,I=sum((x,d,i)=>x*(i+(d-Y)**2)),B=I/Y,T=I/(h-Y),e=Y-y,d=h-y
+ if(e<=0||y<=db/2||w<db)throw Error('Keep the strand centroid below the gross centroid and above the soffit by more than half a diameter. Check web width.')
+ const vs=A/(t+b+2*(u+s+H+hypot(v,(t-w)/2)+hypot(r,(b-w)/2)))
+ const R=(P*(L-a)+Q*z)/L,fr=7.5*sqrt(fc)/1000,J=pu*j/100, beta=max(.65,min(.85,.85-.05*(fc/1000-4)))
+ function trial(N){
+ const As=N*area,sw=((A-As)*wt/144+mass*N)/1000
+ if(As>=A)return {N,reason:'Steel exceeds section area'}
+ const cir=.9*J*As*(1/A+e*e/I)-sw*L*L*1.5*e/I
+ const es=E/(57*sqrt(fi))*cir,cr=2*E/(57*sqrt(fc))*(cir-D*L*L*1.5*e/I),sh=.0000082*(1-.06*vs)*(100-rh),shrink=E*sh,rel=max(0,5-.04*(es+cr+shrink)),loss=es+cr+shrink+rel,F=J-loss
+ const fps=pu*(1-.28/beta*As/(t*d)*pu*1000/fc),lt=F*db/36,ld=lt+(fps-F)*db/12
+ const reason=As>=A||min(es,cr,shrink)<0||F<=0||fps<=F||lt>L/2?'Outside loss or transfer model':As*fps/(.00085*fc*t)>u&&w<t?'Block exceeds top flange':As*fps/(.00085*fc*t)>d*beta*.375?'Deep compression block':''
+ function at(x,left=false){
+ const m=x*(L-x)/2,l=R*x-P*max(0,x-a)-Q*max(0,x-c),V=R-(left?x>a:x>=a)*P-(left?x>c:x>=c)*Q
+ const dead=(sw+D)*m,live=l+q*m,svc=dead+live,mu=g*dead+k*live,vd=(sw+D)*(L/2-x),vl=V+q*(L/2-x)
+ const dist=min(x,L-x),ratio=min(1,dist/lt),Pi=As*(J-es)*ratio,Pe=As*F*ratio
+ const force=As*(F*ratio+(fps-F)*max(0,min(1,(dist-lt)/(ld-lt))))
+ const cap=force*(d-force/(.0017*fc*t))*.9/12,mc=(B*(fr+Pe/A)+Pe*e)/12
+ return {x,dead,live,svc,mu,vd,vl,vshear:vd+vl,vu:gv*vd+k*vl,rt:-Pi/A+(Pi*e-12*sw*m)/T,rb:-Pi/A-(Pi*e-12*sw*m)/B,st:-Pe/A+(Pe*e-12*svc)/T,sb:-Pe/A-(Pe*e-12*svc)/B,Pe,mc,cap:reason?null:cap}
+ }
+ if(reason)return {N,reason,sw,at,As}
+ const points=new Set([a,c,L/2,lt,L-lt,min(ld,L/2),max(L-ld,L/2),min(h/12,L/2),max(L-h/12,L/2)])
+ for(let i=0;i<=160;i++)points.add(i*L/160)
+ for(let load of [0,P,Q,P+Q])for(let factor of [0,1,k/g])points.add(max(0,min(L,L/2+factor*(R-load)/(sw+D+factor*q))))
+ const data=[...points].sort((a,b)=>a-b).flatMap(x=>x===a||x===c?[at(x,true),at(x)]:[at(x)])
+ let checks=[]
+ function check(i,label,x,value,lim){
+ const ratio=value/lim
+ if(!checks[i]||ratio>checks[i].ratio)checks[i]={label,x,value,lim,ratio}
+ }
+ for(const {x,rt,rb,st,sb,mu,svc,cap,mc} of data){
+ const end=min(x,L-x)<h/12-1e-9
+ ;[rt,rb,st,sb].forEach((val,i)=>check(i,['Release · top','Release · bottom','Service · top','Service · bottom'][i],x,val,i<2?(val>0?(end?6:3)*sqrt(fi)/1000:-(end?.7:.6)*fi/1000):(val>0?fr:-.0006*fc)))
+ check(4,'Service / Mcr',x,svc,mc)
+ if(cap>0)check(5,'Mu / φMn',x,mu,cap)
+ if(min(x,L-x)>=min(ld,L/2))check(6,'1.2 Mcr / φMn¹',x,1.2*mc,cap)
+ }
+ const worst=checks.reduce((a,b)=>a.ratio>b.ratio?a:b)
+ return {at,N,As,sw,F,lt,ld,loss,es,cr,shrink,rel,data,checks,worst,ok:worst.ratio<=1}
+ }
+ const trials=Array.from({length:limit},(_,i)=>trial(i+1)),best=trials.find(t=>t.ok),manual=trials[n-1]||trial(n)
+ const chosen=el('mode').value==='manual'?manual:best||manual
+ return {...p,A,Y,I,B,T,e,J,c,trials,best,...chosen}
+}
+const html=(id,s)=>el(id).innerHTML=s
+const svg=(w,h,s)=>`<svg viewBox="0 0 ${w} ${h}" fill="#254963" font-size="13" text-anchor="middle">${s}</svg>`
+const txt=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`
+const path=(d,color='#63839b',fill='none',width=1)=>`<path d="${d}" stroke="${color}" stroke-width="${width}" fill="${fill}"/>`
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const read=rows=>rows.map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')
+let m,mode=3,pos=.5,mx
+const fields=['vd','vl','vshear','vu'],mom=['dead','live','svc','mu']
+function section(){
+ const {t,h,b,w,r,s,v,u,y,Y,A,I,B,T,e}=m,S=min(138/h,170/max(t,b)),top=100-h*S/2,X=130
+ const side=[[t,0],[t,u],[w,u+v],[w,h-r-s],[b,h-s],[b,h]]
+ const coords=side.concat(side.slice().reverse().map(([x,y])=>[-x,y])).map(([x,y])=>[X+x*S/2,top+y*S])
+ const base=top+h*S
+ html('shape',svg(280,201,path('M'+coords.join('L')+'Z','#225d82','#d7e9f4',1.6)+path('M32 '+(base-Y*S)+'H227','#6791a9')+txt(249,base-Y*S+4,'CG')+txt(X,top-10,t+' in')+txt(X,base+18,b+' in')+path('M23 '+top+'h6m-3 0V'+base+'h3m-3 0h-3')+`<text transform="translate(16 100) rotate(-90)">${h} in</text><circle cx="130" cy="${base-y*S}" r="4.5" fill="#ce5b15"/>`+path('M130 '+(base-y*S)+'H225','#ce5b15')+txt(247,base-y*S+4,'PS')))
+ html('props',`A = ${f(A,3)} in² · I = ${f(I)} in⁴<br>St = ${f(T)} in³ · Sb = ${f(B)} in³<br>CG = ${f(Y)} in above base · e = ${f(e)} in`)
+}
+function draw(){
+ const {L,a,c,P,Q,sw,D,q,g,k,data}=m
+ const vf=fields[mode],mf=mom[mode],X=x=>60+600*x/L
+ const G=[1,0,1,m.gv][mode],K=[0,1,1,k][mode]
+ const peak=key=>data.reduce((b,d)=>abs(d[key])>abs(b[key])?d:b)
+ mx=peak(mf).x
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.case===mode))
+ const arrow=(x,y,h)=>path(`M${x} ${y}v${h}m-4 -6l4 6 4 -6`,'#136b9a','none',2)
+ const U=G*(sw+D)+K*q
+ html('beam',svg(720,119,path('M60 64H660','#153c56','none',5)+path('M60 67l-9 12h18Z M660 67l-9 12h18Z M650 83h20','#153c56','#d8e5ef')+(U?path('M60 42H660')+Array.from({length:21},(_,i)=>arrow(60+i*30,42,17)).join(''):'')+[[a,P],[c,Q]].map(([x,p],i)=>K*p?arrow(X(x),i?30:16,i?30:44)+txt(X(x),i?28:13,'P'+(i+1)+' · '+f(K*p,1)+' kip'):'').join('')+txt(80,102,'↑ '+f(data[0][vf])+' kip')+txt(640,102,'↑ '+f(-data.at(-1)[vf])+' kip')+txt(360,97,L+' ft   ·   '+f(U,3)+' kip/ft'+(mode===3&&g!==m.gv?' (shear)':''))))
+ function plot(id,key,color){
+ const vals=data.map(d=>d[key]),lo=min(0,...vals),hi=max(0,...vals),Y=y=>15+100*(hi-y)/(hi-lo||1)
+ const line=data.map(d=>X(d.x)+','+Y(d[key])).join('L')
+ let grid=''
+ for(let i=0;i<=4;i++)grid+=path('M'+(60+150*i)+' 15V115','#dee7ef')+txt(60+i*150,136,+f(L*i/4))
+ for(let y of new Set([hi,lo,0]))grid+=path('M60 '+Y(y)+'H660',y?'#dee7ef':'#839bae')+txt(28,Y(y)+4,f(y,1))
+ html(id,svg(720,148,grid+`<g opacity=".11">${path('M60 '+Y(0)+'L'+line+'L660 '+Y(0)+'Z','none',color)}</g>`+path('M'+line,color,'none',2.6)+`<g id="${id}mark"><path d="M0 7V119" stroke="#bd5311" stroke-dasharray="4 3"/><circle r="5" stroke="white" stroke-width="2" fill="#bd5311"/></g>`))
+ el(id).mark=(x,v)=>{el(id+'mark').setAttribute('transform','translate('+X(x)+' 0)');el(id+'mark').lastChild.setAttribute('cy',Y(v))}
+ }
+ plot('shear',vf,'#156eac');plot('moment',mf,'#00837e')
+ html('vpeak',f(min(...data.map(d=>d[vf])))+' to '+f(max(...data.map(d=>d[vf])))+' kip')
+ html('mpeak','Max '+f(peak(mf)[mf])+' kip·ft at '+f(mx)+' ft')
+ inspect(pos*m.L)
+}
+function inspect(x){
+ pos=x/m.L;el('x').value=pos*10000
+ const d=m.at(x),v=d[fields[mode]],left=m.at(x,true)[fields[mode]],M=d[mom[mode]]
+ el('shear').mark(x,v);el('moment').mark(x,M)
+ html('loc','Station '+f(x)+' ft')
+ html('read',read([['V',(left!==v?f(left)+' → ':'')+f(v)+' kip'],['M',f(M)+' kip·ft']]))
+ if(m.reason)return
+ html('read',read([['V',(left!==v?f(left)+' → ':'')+f(v)+' kip'],['M',f(M)+' kip·ft'],['φMn',d.cap===null?'—':f(d.cap)+' kip·ft'],['Service top / bottom',f(d.st,3)+' / '+f(d.sb,3)+' ksi'],['Release',f(d.rt,3)+' / '+f(d.rb,3)+' ksi'],['Mcr',f(d.mc)+' kip·ft']]))
+}
+function endWarning(){const a=m.at(17*m.L/160);return a.cap<1.2*a.mc}
+function update(){
+ try{
+ m=analyze(Object.fromEntries([...document.querySelectorAll('#fields input')].map(i=>[i.id,i.valueAsNumber])))
+ if(!m.at)throw Error('Trial steel area must be smaller than gross area.')
+ section()
+ const {N,best,ok,reason,checks,loss,F,lt,ld,es,cr,shrink,rel,As,J,sw,L}=m
+ if(reason){
+ const extra=[0,m.P,m.Q,m.P+m.Q].flatMap(load=>[0,1,m.k/m.g].map(scale=>max(0,min(L,L/2+scale*((m.P*(L-m.a)+m.Q*m.z)/L-load)/(sw+m.D+scale*m.q)))))
+ m.data=Array.from({length:161},(_,i)=>i*L/160).concat(m.a,m.c,...extra).sort((a,b)=>a-b).flatMap(x=>[m.at(x,true),m.at(x)])
+ }
+ el('valid').hidden=false;el('err').hidden=true
+ html('metrics',[[el('mode').value==='auto'&&best?'Sized strands':'Trial strands',N],['Peak |Vu| · kip',f(max(...m.data.map(d=>abs(d.vu))))],['Peak Mu · kip·ft',f(max(...m.data.map(d=>d.mu)))],['Effective · ksi',reason?'—':f(F,1)]].map(([a,b])=>`<div><small>${a}</small><strong>${b}</strong></div>`).join(''))
+ html('status',`<div class="note ${ok&&!endWarning()?'good':''}">${best?'Lowest qualifying count · '+best.N:'No qualifying count found from 1 to '+m.limit+'. Review exclusions below.'} &nbsp; ${reason||('Governing trial check · '+m.worst.label+' ('+f(100*m.worst.ratio,1)+'%)')}${!reason&&endWarning()?' · End comparison fails (see below)':''}${!reason&&ld>L/2?' · Partial development at midspan':''}</div>`)
+ html('checks',reason?'Capacity unavailable. Select another trial.':table(['Check','x (ft)','Demand','Limit','D/C'],checks.map(({x,label,value,lim,ratio})=>[label,`<button data-x="${x}">${f(x)}</button>`,f(value,3),f(lim,3),`<b class="${ratio>1?'fail':'pass'}">${f(ratio,3)} ${ratio>1?'Fail':'OK'}</b>`])))
+ const end=m.at(17*L/160)
+ html('end',reason?'':`<div class="note ${end.cap>=1.2*end.mc?'good':''}">Workbook end sample at ${f(end.x,3)} ft · φMn = ${f(end.cap)} ${end.cap>=1.2*end.mc?'≥':'&lt;'} 1.2 Mcr = ${f(1.2*end.mc)} kip·ft. ${end.cap<1.2*end.mc?'End check fails. Review separately.':''}</div>`)
+ html('losses',reason?'Unavailable':read([['Aps',f(As,3)+' in²'],['Self-weight',f(sw*1000,3)+' plf'],['Jacking',f(J)+' ksi'],['Elastic',f(es)+' ksi'],['Creep',f(cr)+' ksi'],['Shrinkage',f(shrink)+' ksi'],['Relaxation',f(rel)+' ksi'],['Total loss',f(loss)+' ksi'],['Effective force²',f(F*As)+' kip'],['Transfer',f(lt)+' ft'],['Development',f(ld)+' ft']])+'<small>² After losses at full transfer.</small>')
+ html('trials',table(['Count','Governing check','D/C'],m.trials.map(t=>[`<button data-n="${t.N}">${t.N}</button>`,t.reason||t.worst.label,t.reason?'—':f(t.worst.ratio,3)])))
+ draw()
+ }catch(e){el('valid').hidden=true;el('err').hidden=false;el('err').textContent=e.message;html('props','');html('shape','')}
+}
+el('fields').oninput=el('mode').onchange=update
+el('fields').onsubmit=e=>e.preventDefault()
+el('run').onclick=()=>{update();el('out').scrollIntoView()}
+el('reset').onclick=()=>{el('fields').reset();el('mode').value='auto';mode=3;pos=.5;update()}
+el('light').onclick=()=>{el('reset').click();el('P').value=el('Q').value=8;update()}
+el('peak').onclick=()=>inspect(mx)
+el('x').oninput=e=>inspect(m.L*e.target.value/10000)
+el('pc').onclick=e=>{
+ const d=e.target.dataset
+ if(d.case){mode=+d.case;draw()}
+ if(d.n){el('mode').value='manual';el('n').value=d.n;el('run').click()}
+ if(d.x){inspect(+d.x);el('loc').scrollIntoView({block:'center'})}
+}
+for(const id of ['shear','moment'])el(id).onpointermove=el(id).onclick=e=>{
+ const box=el(id).getBoundingClientRect()
+ let x=max(0,min(1,((e.clientX-box.left)/box.width*720-60)/600))*m.L
+ for(const a of [m.a,m.c,mx])if(abs(x-a)<m.L*.006)x=a
+ inspect(x)
+}
+el('csv').onclick=()=>{
+ const keys=Object.keys(m.data[0]).slice(0,m.reason?9:undefined)
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([keys.map(k=>k+(['x'].includes(k)?'_ft':['dead','live','svc','mu','mc','cap'].includes(k)?'_kip_ft':['rt','rb','st','sb'].includes(k)?'_ksi':'_kip')).join(',')+'\n'+m.data.map(d=>keys.map(k=>d[k]).join(',')).join('\n')],{type:'text/csv'}))
+ a.download='beam-'+m.N+'-strands.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+el('print').onclick=()=>{const closed=[...document.querySelectorAll('#fields details:not([open])')];closed.forEach(d=>d.open=true);window.print();closed.forEach(d=>d.open=false)}
+update()</script>
 <footer class="footer"><div class="container footer-wrap"><div><strong>Engineering by Jiayi Ding</strong><p>Bridges &amp; Structures · Design · Assessment · Maintenance · NDT · Rehabilitation</p></div></div></footer>
 <script src="/script.js"></script>
 </body>
