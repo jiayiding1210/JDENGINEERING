@@ -8,6 +8,17 @@
 <link rel="canonical" href="https://engineering.jiayiding.com/workflow/"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <link rel="stylesheet" href="/styles.css"/>
+<style>
+#design-tools .tool-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#design-tools .tool-card{display:block;border-radius:17px;overflow:hidden;border:1px solid #d4dfe7;text-decoration:none;color:var(--ink);background:white;transition:box-shadow .2s,border-color .2s,transform .2s}
+#design-tools .tool-card:hover,#design-tools .tool-card:focus-visible{border-color:#598cac;box-shadow:0 9px 22px #12395518;transform:translateY(-3px)}
+#design-tools .tool-card:focus-visible{outline:3px solid #14618d;outline-offset:3px}
+.tool-figure{display:block;width:100%;background-color:#f4f8fb;background-image:radial-gradient(#d5e2eb .8px,transparent 1px);background-size:14px 14px;border-bottom:1px solid #dbe5ee}
+#design-tools .tool-card h3{font-size:clamp(1.18rem,1.65vw,1.44rem);line-height:1.23;letter-spacing:-.025em;margin:22px 24px 9px;font-weight:650}
+#design-tools .tool-card p{margin:0 24px 25px;line-height:1.55;font-size:1rem;color:var(--muted)}
+@media(max-width:760px){#design-tools .tool-pair{grid-template-columns:1fr;gap:18px}#design-tools .tool-card h3{margin:18px 18px 8px}#design-tools .tool-card p{margin:0 18px 20px}}
+@media(prefers-reduced-motion:reduce){#design-tools .tool-card{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -32,24 +43,18 @@
       <div class="workflow-section-title-v80">
         <h2 class="workflow-major-title">Design Tools</h2>
       </div>
-      <article class="workflow-tool-clean-v80">
-        <div class="workflow-tool-clean-title">
-          <h3>Prestressed Concrete Beam Design</h3>
-        </div>
-        <div class="workflow-tool-clean-copy">
-          <p>A simplified tool for prestressed concrete bridge beam design with clear inputs, structural checks, and reviewable outputs.</p>
-          <a class="workflow-primary-link workflow-tool-link-v80" href="/workflow/prestressed-concrete-beam-design/">Explore design tool →</a>
-        </div>
-      </article>
-      <article class="workflow-tool-clean-v80">
-        <div class="workflow-tool-clean-title">
-          <h3>Strut-and-Tie Pier Cap Design</h3>
-        </div>
-        <div class="workflow-tool-clean-copy">
-          <p>Explore a four-bearing hammerhead pier cap. Adjust loads and reinforcement, trace strut and tie forces, and print a calculation report.</p>
-          <a class="workflow-primary-link workflow-tool-link-v80" href="/workflow/strut-and-tie/" aria-label="Open the strut-and-tie pier cap design tool">Explore design tool →</a>
-        </div>
-      </article>
+      <div class="tool-pair">
+        <a class="tool-card" href="/workflow/prestressed-concrete-beam-design/" aria-labelledby="prestressed-concrete-beam-design-title">
+          <svg class="tool-figure" aria-hidden="true" focusable="false" viewBox="0 0 540 245"><g stroke="#234860" stroke-width="1.8" fill="#d7e6ef"><rect x="42" y="46" width="456" height="10" rx="1"/><path d="M42 56l-9 12h18Z M498 56l-9 12h18Z M487 72h22"/></g><path d="M292.8 10v30m-5 -7l5 7 5 -7" fill="none" stroke="#234860" stroke-width="2.5"/><path d="M292.8 57V192" stroke="#abbfce" stroke-dasharray="4 5"/><path d="M361.2 10v30m-5 -7l5 7 5 -7" fill="none" stroke="#234860" stroke-width="2.5"/><path d="M361.2 57V192" stroke="#abbfce" stroke-dasharray="4 5"/><path d="M42 102H498" stroke="#91a9ba"/><path d="M42 102L42.00,84.52L64.80,84.73L87.60,84.94L110.40,85.15L133.20,85.36L156.00,85.57L178.80,85.78L201.60,85.99L224.40,86.20L247.20,86.41L270.00,86.62L292.80,86.84L292.80,107.34L315.60,107.55L338.40,107.76L361.20,107.97L361.20,128.47L384.00,128.68L406.80,128.89L429.60,129.10L452.40,129.31L475.20,129.52L498.00,129.73L498 102Z" fill="#1c63af" opacity=".13"/><path d="M42.00,84.52L64.80,84.73L87.60,84.94L110.40,85.15L133.20,85.36L156.00,85.57L178.80,85.78L201.60,85.99L224.40,86.20L247.20,86.41L270.00,86.62L292.80,86.84L292.80,107.34L315.60,107.55L338.40,107.76L361.20,107.97L361.20,128.47L384.00,128.68L406.80,128.89L429.60,129.10L452.40,129.31L475.20,129.52L498.00,129.73" fill="none" stroke="#1c63af" stroke-width="3"/><path d="M42 190H498" stroke="#91a9ba"/><path d="M42 190L42.00,190.00L64.80,185.00L87.60,180.06L110.40,175.18L133.20,170.36L156.00,165.61L178.80,160.91L201.60,156.27L224.40,151.70L247.20,147.18L270.00,142.73L292.80,138.33L292.80,138.33L315.60,139.90L338.40,141.52L361.20,143.21L361.20,143.21L384.00,150.86L406.80,158.56L429.60,166.33L452.40,174.16L475.20,182.05L498.00,190.00L498 190Z" fill="#00837e" opacity=".13"/><path d="M42.00,190.00L64.80,185.00L87.60,180.06L110.40,175.18L133.20,170.36L156.00,165.61L178.80,160.91L201.60,156.27L224.40,151.70L247.20,147.18L270.00,142.73L292.80,138.33L292.80,138.33L315.60,139.90L338.40,141.52L361.20,143.21L361.20,143.21L384.00,150.86L406.80,158.56L429.60,166.33L452.40,174.16L475.20,182.05L498.00,190.00" fill="none" stroke="#00837e" stroke-width="3"/><g font-size="16" font-weight="600" fill="#364f62"><path d="M115 220h32" stroke="#1c63af" stroke-width="3" /><text x="156" y="225">Shear force</text><path d="M302 220h32" stroke="#00837e" stroke-width="3"/><text x="343" y="225">Moment</text></g></svg>
+          <h3 id="prestressed-concrete-beam-design-title">Prestressed Concrete Beam Design</h3>
+          <p>Adjust the beam section and loads, inspect shear and moment diagrams, and compare strand counts.</p>
+        </a>
+        <a class="tool-card" href="/workflow/strut-and-tie/" aria-labelledby="strut-and-tie-title">
+          <svg class="tool-figure" aria-hidden="true" focusable="false" viewBox="0 0 540 245"><g transform="translate(0 2) scale(.6)"><path d="M369 292.125V229.125H531V292.125" fill="#dae4ed" stroke="#7892a7" stroke-width="1.5"></path><path d="M38 98.925H862V164.025L538 229.125H362L38 164.025Z" fill="#e3ecf4" stroke="#7993ab" stroke-width="1.7"></path><path d="M450 15V292.125" stroke="#8a9eb0" stroke-dasharray="7 5"></path><path d="M142.51874999999995 36V89.925m-5 -7l5 8 5 -8" fill="none" stroke="#1b435e" stroke-width="2.2"></path><rect x="121.98124999999996" y="92.925" width="41.075" height="6" fill="#516c82"></rect><path d="M348.66875 36V89.925m-5 -7l5 8 5 -8" fill="none" stroke="#1b435e" stroke-width="2.2"></path><rect x="328.13124999999997" y="92.925" width="41.075" height="6" fill="#516c82"></rect><path d="M551.33125 36V89.925m-5 -7l5 8 5 -8" fill="none" stroke="#1b435e" stroke-width="2.2"></path><rect x="530.7937499999999" y="92.925" width="41.075" height="6" fill="#516c82"></rect><path d="M757.48125 36V89.925m-5 -7l5 8 5 -8" fill="none" stroke="#1b435e" stroke-width="2.2"></path><rect x="736.94375" y="92.925" width="41.075" height="6" fill="#516c82"></rect><line x1="142.51874999999995" y1="109" x2="348.66875" y2="109" stroke-width="5" stroke="#d35b22"></line><line x1="348.66875" y1="109" x2="399.9846" y2="109" stroke-width="5" stroke="#d35b22"></line><line x1="399.9846" y1="109" x2="551.33125" y2="109" stroke-width="5" stroke="#d35b22"></line><line x1="551.33125" y1="109" x2="757.48125" y2="109" stroke-width="5" stroke="#d35b22"></line><line x1="142.51874999999995" y1="109" x2="348.66875" y2="216.08051" stroke-width="5" stroke="#1c63af" stroke-dasharray="8 4"></line><line x1="348.66875" y1="109" x2="348.66875" y2="216.08051" stroke-width="5" stroke="#d35b22"></line><line x1="348.66875" y1="109" x2="399.9846" y2="219.05" stroke-width="5" stroke="#1c63af" stroke-dasharray="8 4"></line><line x1="348.66875" y1="216.08051" x2="399.9846" y2="219.05" stroke-width="5" stroke="#1c63af" stroke-dasharray="8 4"></line><line x1="399.9846" y1="109" x2="399.9846" y2="219.05" stroke-width="5" stroke="#d35b22"></line><line x1="399.9846" y1="219.05" x2="478.6254" y2="219.05" stroke-width="5" stroke="#1c63af" stroke-dasharray="8 4"></line><line x1="399.9846" y1="109" x2="478.6254" y2="219.05" stroke-width="5" stroke="#1c63af" stroke-dasharray="8 4"></line><line x1="551.33125" y1="109" x2="478.6254" y2="219.05" stroke-width="5" stroke="#1c63af" stroke-dasharray="8 4"></line><line x1="478.6254" y1="219.05" x2="551.33125" y2="216.08051" stroke-width="5" stroke="#1c63af" stroke-dasharray="8 4"></line><line x1="551.33125" y1="109" x2="551.33125" y2="216.08051" stroke-width="5" stroke="#d35b22"></line><line x1="757.48125" y1="109" x2="551.33125" y2="216.08051" stroke-width="5" stroke="#1c63af" stroke-dasharray="8 4"></line><circle cx="142.51874999999995" cy="109" r="6" fill="white" stroke="#173a55" stroke-width="2.4"></circle><circle cx="348.66875" cy="109" r="6" fill="white" stroke="#173a55" stroke-width="2.4"></circle><circle cx="551.33125" cy="109" r="6" fill="white" stroke="#173a55" stroke-width="2.4"></circle><circle cx="757.48125" cy="109" r="6" fill="white" stroke="#173a55" stroke-width="2.4"></circle><circle cx="348.66875" cy="216.08051" r="6" fill="white" stroke="#173a55" stroke-width="2.4"></circle><circle cx="399.9846" cy="219.05" r="6" fill="white" stroke="#173a55" stroke-width="2.4"></circle><path stroke="#153d59" stroke-width="2" fill="none" d="M399.9846 268.125v-20m-5 6l5 -7 5 7" transform="rotate(180 399.9846 258.125)"></path><circle cx="478.6254" cy="219.05" r="6" fill="white" stroke="#173a55" stroke-width="2.4"></circle><path stroke="#153d59" stroke-width="2" fill="none" d="M478.6254 268.125v-20m-5 6l5 -7 5 7"></path><circle cx="551.33125" cy="216.08051" r="6" fill="white" stroke="#173a55" stroke-width="2.4"></circle><circle cx="399.9846" cy="109" r="6" fill="white" stroke="#173a55" stroke-width="2.4"></circle></g><g font-size="16" font-weight="600" fill="#364f62"><path d="M115 220h32" stroke="#1c63af" stroke-width="3" stroke-dasharray="6 3"/><text x="156" y="225">Compression</text><path d="M302 220h32" stroke="#d35b22" stroke-width="3"/><text x="343" y="225">Tension</text></g></svg>
+          <h3 id="strut-and-tie-title">Strut-and-Tie Pier Cap Design</h3>
+          <p>Trace forces through a four-bearing hammerhead cap, review reinforcement checks, and print the calculations.</p>
+        </a>
+      </div>
     </div>
   </section>
 
